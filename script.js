@@ -202,7 +202,7 @@
   window.addEventListener('scroll', updateActiveNav, { passive: true });
   updateActiveNav();
 
-  // --- CURSOR GLOW (desktop only) ---
+  // --- CURSOR GLOW (desktop only, idle-aware) ---
   if (window.matchMedia('(pointer: fine)').matches) {
     const cursor = document.createElement('div');
     cursor.style.cssText = [
@@ -214,7 +214,6 @@
       'border-radius:50%',
       'background:radial-gradient(circle, rgba(0,229,255,0.04) 0%, transparent 70%)',
       'transform:translate(-50%,-50%)',
-      'transition:opacity 0.3s',
       'top:-150px',
       'left:-150px',
     ].join(';');
@@ -222,20 +221,31 @@
 
     let cx = -300, cy = -300;
     let tx = -300, ty = -300;
+    let rafId = null;
+    let moved = false;
 
     document.addEventListener('mousemove', function (e) {
       tx = e.clientX;
       ty = e.clientY;
-    });
+      if (!moved) {
+        moved = true;
+        animateCursor();
+      }
+    }, { passive: true });
 
     function animateCursor() {
       cx += (tx - cx) * 0.12;
       cy += (ty - cy) * 0.12;
       cursor.style.left = cx + 'px';
       cursor.style.top  = cy + 'px';
-      requestAnimationFrame(animateCursor);
+      // Stop when close enough to target (< 0.5px)
+      if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
+        rafId = requestAnimationFrame(animateCursor);
+      } else {
+        moved = false;
+        rafId = null;
+      }
     }
-    animateCursor();
   }
 
   // --- SERVICE CARD TILT (subtle) ---
