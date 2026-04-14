@@ -1,5 +1,5 @@
 // ============================================================
-// YEHO CANSINO — Portfolio Script
+// YEHO CANSINO — Futuristic Portfolio Script
 // ============================================================
 
 (function () {
@@ -9,11 +9,7 @@
   const navbar = document.getElementById('navbar');
 
   function handleNavScroll() {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
   }
 
   window.addEventListener('scroll', handleNavScroll, { passive: true });
@@ -39,7 +35,7 @@
     });
   });
 
-  // --- SMOOTH SCROLL FOR ANCHOR LINKS ---
+  // --- SMOOTH SCROLL ---
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
       const target = document.querySelector(this.getAttribute('href'));
@@ -86,12 +82,52 @@
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
   );
 
   document.querySelectorAll('.reveal').forEach(function (el) {
     revealObserver.observe(el);
   });
+
+  // --- STAT COUNTER ANIMATION ---
+  function animateCounter(el, target, suffix) {
+    const duration = 1800;
+    const start = performance.now();
+    const isFloat = target % 1 !== 0;
+
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(eased * target);
+      el.textContent = value + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const statNums = document.querySelectorAll('.stat-num');
+          statNums.forEach(function (el) {
+            const text = el.textContent;
+            const num = parseInt(text);
+            const suffix = text.replace(String(num), '');
+            animateCounter(el, num, suffix);
+          });
+          statsObserver.disconnect();
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  const statsSection = document.querySelector('.about-stats');
+  if (statsSection) statsObserver.observe(statsSection);
 
   // --- CONTACT FORM ---
   const form = document.getElementById('contactForm');
@@ -106,13 +142,14 @@
       const mensaje = form.mensaje.value.trim();
 
       if (!nombre || !email || !mensaje) {
-        // Highlight empty required fields
         [['nombre', nombre], ['email', email], ['mensaje', mensaje]].forEach(function ([name, val]) {
           const input = form[name];
           if (!val) {
-            input.style.borderColor = 'rgba(201, 80, 80, 0.6)';
+            input.style.borderColor = 'rgba(255, 0, 128, 0.6)';
+            input.style.boxShadow = '0 0 12px rgba(255, 0, 128, 0.2)';
             input.addEventListener('input', function () {
               input.style.borderColor = '';
+              input.style.boxShadow = '';
             }, { once: true });
           }
         });
@@ -123,7 +160,6 @@
       submitBtn.disabled = true;
       submitBtn.querySelector('.btn-text').textContent = 'Enviando…';
 
-      // Simulate async send (replace with real endpoint)
       setTimeout(function () {
         form.reset();
         submitBtn.disabled = false;
@@ -147,29 +183,72 @@
     });
   }
 
-  // --- ACTIVE NAV LINK ON SCROLL ---
+  // --- ACTIVE NAV ON SCROLL ---
   const sections = document.querySelectorAll('section[id]');
   const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
 
   function updateActiveNav() {
     const scrollY = window.scrollY + 120;
     let current = '';
-
     sections.forEach(function (section) {
-      if (scrollY >= section.offsetTop) {
-        current = section.getAttribute('id');
-      }
+      if (scrollY >= section.offsetTop) current = section.getAttribute('id');
     });
-
     navItems.forEach(function (link) {
       link.classList.remove('active');
-      if (link.getAttribute('href') === '#' + current) {
-        link.classList.add('active');
-      }
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
     });
   }
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
   updateActiveNav();
+
+  // --- CURSOR GLOW (desktop only) ---
+  if (window.matchMedia('(pointer: fine)').matches) {
+    const cursor = document.createElement('div');
+    cursor.style.cssText = [
+      'position:fixed',
+      'pointer-events:none',
+      'z-index:9998',
+      'width:300px',
+      'height:300px',
+      'border-radius:50%',
+      'background:radial-gradient(circle, rgba(0,229,255,0.04) 0%, transparent 70%)',
+      'transform:translate(-50%,-50%)',
+      'transition:opacity 0.3s',
+      'top:-150px',
+      'left:-150px',
+    ].join(';');
+    document.body.appendChild(cursor);
+
+    let cx = -300, cy = -300;
+    let tx = -300, ty = -300;
+
+    document.addEventListener('mousemove', function (e) {
+      tx = e.clientX;
+      ty = e.clientY;
+    });
+
+    function animateCursor() {
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      cursor.style.left = cx + 'px';
+      cursor.style.top  = cy + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+  }
+
+  // --- SERVICE CARD TILT (subtle) ---
+  document.querySelectorAll('.service-card').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = 'translateY(-4px) rotateX(' + (-y * 4) + 'deg) rotateY(' + (x * 4) + 'deg)';
+    });
+    card.addEventListener('mouseleave', function () {
+      card.style.transform = '';
+    });
+  });
 
 })();

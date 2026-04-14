@@ -7,10 +7,13 @@
   <meta name="description" content="Yeho Cansino (@soy_yeho) — Creador de contenido cubano en Miami. Especializado en video para cafés y restaurantes. Actor, editor de video, barista y maquillador FX." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <!-- GRID BACKGROUND -->
+  <div class="grid-bg" aria-hidden="true"></div>
 
   <!-- NAV -->
   <nav id="navbar">
@@ -22,7 +25,7 @@
       <ul class="nav-links">
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#proceso">Proceso</a></li>
         <li><a href="#contacto" class="nav-cta">Hablemos</a></li>
       </ul>
     </div>
@@ -30,9 +33,13 @@
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-bg">
-      <div class="hero-grain"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-orbs" aria-hidden="true">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
     </div>
+
     <div class="hero-content">
       <p class="hero-eyebrow">Miami · Cuba · @soy_yeho</p>
       <h1 class="hero-title">
@@ -43,11 +50,18 @@
         Actor · Editor · Barista · Maquillador FX
       </p>
       <div class="hero-actions">
-        <a href="#servicios" class="btn btn-primary">Ver servicios</a>
+        <a href="#servicios" class="btn btn-primary">Ver servicios <span class="btn-icon">→</span></a>
         <a href="#sobre-mi" class="btn btn-ghost">Conocerme</a>
       </div>
     </div>
-    <div class="hero-scroll">
+
+    <div class="hero-badge" aria-hidden="true">
+      <div class="hero-badge-inner">
+        <p class="hero-badge-text">Contenido<br/>·<br/>Visual<br/>·<br/>Miami<br/>·<br/>2026</p>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
       <span></span>
       <p>Scroll</p>
     </div>
@@ -206,7 +220,7 @@
               <path d="M20 32c1-3 7-3 8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </div>
-          <h3 class="service-title">Barista &amp; Consultoría de Café</h3>
+          <h3 class="service-title">Barista &amp; Consultoría</h3>
           <p class="service-desc">No solo filmo el café — lo entiendo. Consultoría de menú, formación de baristas y staging de bebidas para fotografía y video. El resultado: contenido que sabe auténtico.</p>
           <ul class="service-list">
             <li>Consultoría de menú</li>
@@ -255,25 +269,25 @@
       </div>
       <div class="process-steps">
         <div class="process-step">
-          <div class="step-number">01</div>
+          <span class="step-number">01</span>
           <h4 class="step-title">Escucho</h4>
           <p class="step-desc">Entiendo tu marca, tu audiencia y tus objetivos antes de tocar una cámara.</p>
         </div>
         <div class="process-divider"></div>
         <div class="process-step">
-          <div class="step-number">02</div>
+          <span class="step-number">02</span>
           <h4 class="step-title">Planifico</h4>
           <p class="step-desc">Desarrollo un concepto visual y narrativo alineado con tu identidad y plataformas.</p>
         </div>
         <div class="process-divider"></div>
         <div class="process-step">
-          <div class="step-number">03</div>
+          <span class="step-number">03</span>
           <h4 class="step-title">Creo</h4>
           <p class="step-desc">Grabo, edito y ajusto hasta que el resultado habla por sí solo.</p>
         </div>
         <div class="process-divider"></div>
         <div class="process-step">
-          <div class="step-number">04</div>
+          <span class="step-number">04</span>
           <h4 class="step-title">Entrego</h4>
           <p class="step-desc">Archivos optimizados para cada plataforma, listos para publicar y convertir.</p>
         </div>
@@ -376,10 +390,11 @@
         <div class="footer-links">
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#servicios">Servicios</a>
+          <a href="#proceso">Proceso</a>
           <a href="#contacto">Contacto</a>
           <a href="https://www.instagram.com/soy_yeho" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
-        <p class="footer-copy">&copy; 2026 Yeho Cansino. Miami, Florida.</p>
+        <p class="footer-copy">&copy; 2026 Yeho Cansino · Miami, Florida</p>
       </div>
     </div>
   </footer>
